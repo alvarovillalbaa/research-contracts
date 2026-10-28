@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "ai01-task-ledger-fixture-v1",
+  "project_id": "AI-01",
+  "artifact_type": "task-outcome-ledger",
+  "producer_version": "0.1.0",
+  "payload_path": "task-outcomes.json",
+  "payload_sha256": "15ef94fe01b964e6090c56b10d38af1b50653ef158c3252c4b3cbb5bd22f35e3",
+  "payload_schema": "ai01-task-ledger-fixture-v1",
+  "evidence_class": "synthetic_fixture",
+  "units": {"outcome": "dimensionless"},
+  "provenance": {
+    "source_refs": ["repository-authored synthetic task-outcome fixture"],
+    "created_at": "2026-10-28T00:00:00Z",
+    "producer_revision": "7a38c901b324b0df962c3fab2ee668f0aa1fdbcb",
+    "parent_artifact_ids": []
+  },
+  "limitations": ["Synthetic task ledger; no provider calls, actual timeouts, or model quality evidence.", "Producer revision is a fixed fixture identifier, not a claim that a corresponding source commit exists."]
+}

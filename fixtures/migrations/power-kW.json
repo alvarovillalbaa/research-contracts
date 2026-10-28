@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.2.0",
+  "artifact_id": "migration-power-kW",
+  "project_id": "FND-01",
+  "artifact_type": "synthetic-table",
+  "producer_version": "fixture-0.1.0",
+  "payload_path": "values-kW.json",
+  "payload_sha256": "a238e974166041f486b160b0147711b5275b2d5f7014087d39b7b4f2b7eee5a1",
+  "payload_schema": "migration-power:0.2.0",
+  "evidence_class": "synthetic_fixture",
+  "units": {
+    "power": "kW"
+  },
+  "provenance": {
+    "source_refs": [
+      "local-generated-fixture"
+    ],
+    "created_at": "2026-10-28T00:00:00Z",
+    "producer_revision": "specification-fixture",
+    "parent_artifact_ids": []
+  },
+  "limitations": [
+    "Synthetic migration example only. The 0.2.0 envelope is explicitly incompatible with this validator."
+  ]
+}

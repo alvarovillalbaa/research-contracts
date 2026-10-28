@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "migration-power-W",
+  "project_id": "FND-01",
+  "artifact_type": "synthetic-table",
+  "producer_version": "fixture-0.1.0",
+  "payload_path": "values-W.json",
+  "payload_sha256": "5ba050862f2ac873ab2d7a6fea42538bba508472b78c8ea7d4de046760abbce6",
+  "payload_schema": "migration-power:0.1.0",
+  "evidence_class": "synthetic_fixture",
+  "units": {
+    "power": "W"
+  },
+  "provenance": {
+    "source_refs": [
+      "local-generated-fixture"
+    ],
+    "created_at": "2026-10-28T00:00:00Z",
+    "producer_revision": "specification-fixture",
+    "parent_artifact_ids": []
+  },
+  "limitations": [
+    "Synthetic migration example only. The 0.2.0 envelope is explicitly incompatible with this validator."
+  ]
+}

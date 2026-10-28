@@ -1,0 +1,20 @@
+{
+  "commit": "2141c2f71f74566f93b913213c56b186e2415b64",
+  "frozen_at": "2026-10-28T22:09:06.998701Z",
+  "files": {
+    "experiments/README.md": "feed70fd67581f1735623edcf470ce2c8fe6e0fa58232cfa96162239dea2f654",
+    "experiments/cases.json": "738c5bd37bfbd8297fb0039196d316b4448a65f07c79d72bad637dee47faf52a",
+    "experiments/fixtures/artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+    "experiments/fixtures/dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+    "experiments/fixtures/decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+    "experiments/fixtures/decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+    "experiments/fixtures/experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+    "experiments/fixtures/fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+    "experiments/fixtures/fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+    "experiments/fixtures/result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+    "experiments/fixtures/toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+    "experiments/fixtures/trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+    "experiments/protocol.json": "604e158a1048cd3f0368130866614c7ad117580db614f86e2d6d9335997328b1",
+    "experiments/run_conformance.py": "d6286fd032cd27dfe6e8928192bed8394f274a10b49f5fd62922d1342cd8d9d0"
+  }
+}

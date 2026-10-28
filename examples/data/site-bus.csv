@@ -1,0 +1,5 @@
+load_kw,pv_kw,wind_kw,grid_import_kw,interval_hours
+4,1,1,2,0.25
+5,2,1,2,0.25
+3,0,2,1,0.25
+4,1,0,3,0.25

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-contracts"
+version = "0.1.0"
+description = "Offline evidence contracts and semantic validation for research interchange"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["jsonschema==4.24.0", "referencing==0.30.2"]
+
+[project.scripts]
+research-contracts = "research_contracts.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+research_contracts = ["schemas/*.json"]

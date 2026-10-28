@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "en03-site-bus-fixture-v1",
+  "project_id": "EN-03",
+  "artifact_type": "site-bus-timeseries",
+  "producer_version": "0.1.0",
+  "payload_path": "site-bus.csv",
+  "payload_sha256": "e656f93342abe0125d8c9b27449f1890edaa19e75826eb9db6a706bbbc1e6114",
+  "payload_schema": "en03-site-bus-fixture-v1",
+  "evidence_class": "synthetic_fixture",
+  "units": {"load_kw": "kW", "pv_kw": "kW", "wind_kw": "kW", "grid_import_kw": "kW", "interval_hours": "h"},
+  "provenance": {
+    "source_refs": ["repository-authored synthetic site-bus fixture"],
+    "created_at": "2026-10-28T00:00:00Z",
+    "producer_revision": "7a38c901b324b0df962c3fab2ee668f0aa1fdbcb",
+    "parent_artifact_ids": []
+  },
+  "limitations": ["Synthetic four-interval accounting example only; no dispatch-performance, battery, forecast, or empirical claim.", "Producer revision is a fixed fixture identifier, not a claim that a corresponding source commit exists."]
+}

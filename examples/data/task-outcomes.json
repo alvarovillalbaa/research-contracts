@@ -1,0 +1,6 @@
+[
+  {"task_id": "toy-a", "status": "valid"},
+  {"task_id": "toy-b", "status": "failed", "reason": "timeout"},
+  {"task_id": "toy-c", "status": "unattempted", "reason": "fixture-budget-stop"},
+  {"task_id": "toy-d", "status": "valid"}
+]

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "result_id": "ai01-scheduled-completion-fixture-v1",
+  "project_id": "AI-01",
+  "experiment_id": "ai01-contract-onboarding-fixture-v1",
+  "arm_id": "mock-ledger",
+  "metric_id": "scheduled-completion-rate",
+  "evidence_class": "synthetic_fixture",
+  "scheduled_count": 4,
+  "unattempted_count": 1,
+  "unattempted_reasons": [{"reason": "fixture-budget-stop", "count": 1}],
+  "attempted_count": 3,
+  "valid_count": 2,
+  "failed_count": 1,
+  "independent_unit_count": 3,
+  "estimate": {"status": "reported", "value": 0.5, "unit": "dimensionless", "method": "valid_count / scheduled_count; unattempted scheduled cases remain in the denominator; descriptive fixture arithmetic only"},
+  "failures": [{"type": "timeout", "count": 1}],
+  "analysis_artifact": {"artifact_id": "ai01-task-ledger-fixture-v1", "sha256": "15ef94fe01b964e6090c56b10d38af1b50653ef158c3252c4b3cbb5bd22f35e3", "hash_scope": "payload", "locator": "task-outcomes.json"},
+  "limitations": ["Synthetic task ledger only; no quality claim or confidence interval is estimated from four fabricated outcomes.", "Task IDs are illustrative and do not establish independent empirical samples."]
+}

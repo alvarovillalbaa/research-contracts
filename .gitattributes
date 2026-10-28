@@ -1,0 +1,2 @@
+# Preserve the supplied Markdown snapshots, including their hard line breaks.
+docs/specs/*.md whitespace=-blank-at-eol
