@@ -1,0 +1,49 @@
+{
+  "protocol_id": "FND-01-conformance-1",
+  "version": "1.0.0",
+  "stage": "confirmatory_synthetic_conformance",
+  "authorship": "A separate agent authored these mutations from the public specification and draft schemas without inspecting validator implementation or running it. This is agent-level separation within one development session, not independent human review or an external replication.",
+  "question": "On the fixed synthetic case corpus, does structure plus semantic and local-reference validation detect integration defects that Draft 2020-12 structure validation misses, while preserving acceptance of the registered valid cases?",
+  "scope": "Portable evidence interchange only. Passing does not prove truthful provenance, rights authorization, physical correctness, or general effectiveness on research data.",
+  "corpus": "experiments/cases.json",
+  "base_fixtures": "experiments/fixtures",
+  "case_count": 41,
+  "positive_count": 11,
+  "negative_count": 30,
+  "sampling": "Deterministic convenience corpus, not a probability sample. Several variants share an artifact or defect family and are not independent observations.",
+  "independent_unit": "The named defect family is the reporting group. Individual mutations are paired diagnostic cases, not independent empirical units.",
+  "primary_outcomes": [
+    "Detection counts over all 30 registered invalid cases for each pipeline, including errors and missed defects.",
+    "False rejection counts over all 11 registered valid cases for each pipeline.",
+    "Paired semantic-only, structure-only, both, and neither detection counts, overall and per defect family."
+  ],
+  "secondary_outcomes": [
+    "Fraction of rejection reports containing a nonempty stable code, field path string, and human-readable message.",
+    "Elapsed validation time in nanoseconds for each case/pipeline; descriptive local measurements only, without speed or production-latency claims."
+  ],
+  "comparators": {
+    "structure_only": "Public validate(document, kind, structure_only=True) for every record in the case. No semantic, payload, cross-record, or ordering checks.",
+    "combined": "Public validate plus verify_payloads for single records; public validate_bundle plus verify_payloads for all constituent records for bundles."
+  },
+  "manual_review": "Not performed: no independent human reviewers are available. There is no documentation-only comparator or claim about human checking performance.",
+  "execution": {
+    "order": "Registered case order; structure pipeline followed by combined pipeline for each case.",
+    "repetitions": 1,
+    "external_calls": 0,
+    "max_cases": 41,
+    "max_wall_time_seconds": 60,
+    "stopping_rule": "Attempt both pipelines on every registered case once. Record exceptions as execution failures, never as successful detections.",
+    "exclusions": "None. Setup failures stop execution with an error; no results may be published as a completed study.",
+    "retries": "No within-run retries. A later run after a validator fix is a disclosed repeated analysis of this same exposed corpus, not a fresh held-out test.",
+    "filesystem": "Each case receives a temporary copied fixture root. Path escape fixtures point to a synthetic sibling file; no real external file is read."
+  },
+  "success_rule": "Report all detections and false rejections. Higher semantic detection is a hypothesis, not a release requirement. Any false rejection, missed registered invariant, execution failure, or unstructured rejection must be disclosed and investigated.",
+  "analysis": {
+    "detection": "A returned nonempty issue list is a rejection. Record exact issues so a rejection for an unintended cause remains auditable; the positive controls expose baseline rejection.",
+    "denominators": "Invalid-case detection uses all scheduled invalid cases; false rejection uses all scheduled valid cases. Execution failures remain in scheduled denominators and are reported separately.",
+    "uncertainty": "No confidence intervals or p-values: this is a fixed, small, nonrandom corpus with correlated variants, so population sampling intervals would be misleading.",
+    "aggregation": "Publish every case and family count. Do not substitute error count for defect count or aggregate correlated variants into an inflated independent sample size."
+  },
+  "freeze": "Before first validator execution, commit this protocol, cases, fixture snapshots and runner; write experiments/freeze.json containing commit, frozen_at UTC and SHA-256 files map. The runner verifies both current bytes and committed bytes. Freeze metadata is retained with results.",
+  "deviations": "Do not change protocol or cases after freeze. If a corpus mistake is discovered, retain original results, document it, and create a new protocol version with a new freeze. Never silently correct expected outcomes after seeing results."
+}

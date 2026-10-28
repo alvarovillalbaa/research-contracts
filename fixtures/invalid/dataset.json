@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "fixture-dataset-001",
+  "project_id": "FND-01",
+  "payload": {
+    "artifact_id": "fixture-input-001",
+    "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+    "hash_scope": "payload",
+    "locator": "toy.csv"
+  },
+  "source_url": "urn:eng-research:synthetic-fixture:001",
+  "source_version": "fixture-0.1.0",
+  "accessed_on": "2026-10-28",
+  "evidence_class": "synthetic_fixture",
+  "rights": {
+    "status": "assume-public-means-free",
+    "basis": "Invented numeric fixture authored for this specification package; contains no external dataset or personal record.",
+    "allowed_uses": [
+      "contract demonstration",
+      "local validation"
+    ],
+    "redistribution": "allowed"
+  },
+  "sensitivity": "synthetic_only",
+  "row_count": 4,
+  "splits": [
+    {
+      "name": "fixture",
+      "record_ids": [
+        "fixture-01",
+        "fixture-02",
+        "fixture-03",
+        "fixture-04"
+      ]
+    }
+  ],
+  "split_policy": {
+    "grouping_key": "record_id",
+    "time_policy": "No temporal/causal inference; fixture has no time series.",
+    "deduplication_policy": "Distinct synthetic record IDs; not a real deduplication study.",
+    "holdout_access_policy": "No holdout; this is an openly visible interface example."
+  },
+  "parent_dataset_ids": [],
+  "limitations": [
+    "Synthetic contract example only; no empirical or simulation performance claim."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:decision-request:0.1.0",
+  "title": "Bounded decision request",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "run_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "project_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/project_id"
+    },
+    "experiment_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "hash_scope": {
+              "const": "manifest"
+            }
+          }
+        }
+      ]
+    },
+    "arm_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "observed_at": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/timestamp"
+    },
+    "deadline": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/timestamp"
+    },
+    "observation": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+    },
+    "action_space_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "constraint_id": {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+          },
+          "operator": {
+            "enum": [
+              "le",
+              "ge",
+              "eq"
+            ]
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "constraint_id",
+          "operator",
+          "threshold",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "budget": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/budget"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validator_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_mode": {
+      "enum": [
+        "fixture",
+        "offline_simulation",
+        "authorized_external"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "run_id",
+    "project_id",
+    "experiment_ref",
+    "arm_id",
+    "observed_at",
+    "deadline",
+    "observation",
+    "action_space_id",
+    "constraints",
+    "allowed_tools",
+    "budget",
+    "harness_version",
+    "validator_version",
+    "authorization_scope",
+    "execution_mode"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+Synthetic interface fixture only. Four invented power values. Mean 12.5 W. No research study, model execution, or physical measurement has occurred.

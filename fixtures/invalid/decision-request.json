@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "fixture-request-001",
+  "run_id": "fixture-run-001",
+  "project_id": "FND-01",
+  "observed_at": "2026-10-28T00:00:00Z",
+  "deadline": "2026-10-28T00:00:01Z",
+  "observation": {
+    "artifact_id": "fixture-input-001",
+    "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+    "hash_scope": "payload",
+    "locator": "toy.csv"
+  },
+  "action_space_id": "fixture-power-action-v0.1.0",
+  "constraints": [
+    {
+      "constraint_id": "fixture-max-power",
+      "operator": "le",
+      "threshold": 20,
+      "unit": "W"
+    }
+  ],
+  "allowed_tools": [],
+  "budget": {
+    "max_model_calls": -1,
+    "max_tool_calls": 0,
+    "max_input_tokens": 0,
+    "max_output_tokens": 0,
+    "max_wall_time_ms": 1000,
+    "max_spend": {
+      "amount": 0,
+      "currency": "EUR"
+    }
+  },
+  "harness_version": "fixture-static-response",
+  "validator_version": "fixture-power-limit",
+  "authorization_scope": "local synthetic fixture only",
+  "execution_mode": "fixture",
+  "experiment_ref": {
+    "artifact_id": "fixture-experiment-001",
+    "sha256": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+    "hash_scope": "manifest",
+    "locator": "experiment.json"
+  },
+  "arm_id": "fixture-arithmetic"
+}

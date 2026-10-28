@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:artifact:0.1.0",
+  "title": "Research artifact envelope",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "project_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/project_id"
+    },
+    "artifact_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_sha256": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/sha256"
+    },
+    "payload_schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic_fixture",
+        "simulated",
+        "measured",
+        "derived",
+        "literature"
+      ]
+    },
+    "units": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/units"
+    },
+    "provenance": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/provenance"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "project_id",
+    "artifact_type",
+    "producer_version",
+    "payload_path",
+    "payload_sha256",
+    "payload_schema",
+    "evidence_class",
+    "units",
+    "provenance",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

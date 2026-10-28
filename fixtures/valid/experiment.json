@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "fixture-experiment-001",
+  "project_id": "FND-01",
+  "study_stage": "fixture",
+  "protocol_id": "fixture-protocol-001",
+  "protocol_sha256": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+  "code_revision": "specification-fixture-no-runtime",
+  "dependency_lock_sha256": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+  "input_artifacts": [
+    {
+      "artifact_id": "fixture-input-001",
+      "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+      "hash_scope": "payload",
+      "locator": "toy.csv"
+    }
+  ],
+  "arms": [
+    {
+      "arm_id": "fixture-arithmetic",
+      "kind": "mock",
+      "configuration_ref": "fixture-protocol.txt",
+      "budget": {
+        "max_model_calls": 0,
+        "max_tool_calls": 0,
+        "max_input_tokens": 0,
+        "max_output_tokens": 0,
+        "max_wall_time_ms": 1000,
+        "max_spend": {
+          "amount": 0,
+          "currency": "EUR"
+        }
+      },
+      "configuration_sha256": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de"
+    }
+  ],
+  "scenario_ids": [
+    "fixture-01",
+    "fixture-02",
+    "fixture-03",
+    "fixture-04"
+  ],
+  "seed_policy": "Fixed invented input values; no random generator.",
+  "repetitions_per_scenario": 1,
+  "independent_unit": "Synthetic record; not an empirical sampling unit.",
+  "split_policy": "Fixture only; no training or held-out analysis.",
+  "metrics": [
+    {
+      "metric_id": "mean-input-power",
+      "definition": "Arithmetic mean of the four invented power_W values.",
+      "unit": "W",
+      "direction": "descriptive",
+      "denominator": "Four synthetic records.",
+      "aggregation": "Unweighted arithmetic mean."
+    }
+  ],
+  "primary_metric_id": "mean-input-power",
+  "failure_policy": "All four fixture records are included; no provider calls or study runs exist.",
+  "analysis_plan": "Check interface consistency and the arithmetic mean, not a research hypothesis.",
+  "stopping_rule": "Read the four fixture records once.",
+  "limitations": [
+    "Synthetic contract example only; no empirical or simulation performance claim."
+  ],
+  "input_manifests": [
+    {
+      "artifact_id": "fixture-input-manifest-001",
+      "sha256": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+      "hash_scope": "manifest",
+      "locator": "artifact.json"
+    },
+    {
+      "artifact_id": "fixture-dataset-manifest-001",
+      "sha256": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+      "hash_scope": "manifest",
+      "locator": "dataset.json"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:trace-event:0.1.0",
+  "title": "Ordered execution trace event",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "event_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "run_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "request_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/timestamp"
+    },
+    "stage": {
+      "enum": [
+        "observation_received",
+        "retrieval",
+        "model_call",
+        "tool_call",
+        "validation",
+        "fallback",
+        "completion"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "rejected",
+        "error",
+        "cancelled"
+      ]
+    },
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+      }
+    },
+    "output_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+      }
+    },
+    "redaction": {
+      "enum": [
+        "synthetic_no_redaction_needed",
+        "redacted",
+        "restricted_reference_only"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "request_id",
+    "sequence",
+    "timestamp",
+    "stage",
+    "status",
+    "input_refs",
+    "output_refs",
+    "redaction",
+    "message"
+  ],
+  "additionalProperties": false
+}

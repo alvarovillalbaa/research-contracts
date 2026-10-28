@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "result_id": "fixture-result-001",
+  "project_id": "FND-01",
+  "experiment_id": "fixture-experiment-001",
+  "arm_id": "fixture-arithmetic",
+  "metric_id": "mean-input-power",
+  "evidence_class": "synthetic_fixture",
+  "scheduled_count": 4,
+  "unattempted_count": 0,
+  "unattempted_reasons": [],
+  "attempted_count": -1,
+  "valid_count": 4,
+  "failed_count": 0,
+  "independent_unit_count": 4,
+  "estimate": {
+    "status": "reported",
+    "value": 12.5,
+    "unit": "W",
+    "method": "Arithmetic fixture calculation, not an estimated physical or model performance metric."
+  },
+  "failures": [],
+  "analysis_artifact": {
+    "artifact_id": "fixture-input-001",
+    "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+    "hash_scope": "payload",
+    "locator": "toy.csv"
+  },
+  "limitations": [
+    "Synthetic contract example only; no empirical or simulation performance claim."
+  ]
+}

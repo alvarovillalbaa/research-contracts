@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:experiment:0.1.0",
+  "title": "Frozen experiment manifest",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "experiment_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "project_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/project_id"
+    },
+    "study_stage": {
+      "enum": [
+        "fixture",
+        "pilot",
+        "confirmatory"
+      ]
+    },
+    "protocol_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "protocol_sha256": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/sha256"
+    },
+    "code_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependency_lock_sha256": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/sha256"
+    },
+    "input_artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+      },
+      "minItems": 1
+    },
+    "input_manifests": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "hash_scope": {
+                "const": "manifest"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "arms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arm_id": {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+          },
+          "kind": {
+            "enum": [
+              "classical",
+              "model",
+              "mock"
+            ]
+          },
+          "configuration_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "configuration_sha256": {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/sha256"
+          },
+          "model_identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "harness_identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "budget": {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/budget"
+          }
+        },
+        "required": [
+          "arm_id",
+          "kind",
+          "configuration_ref",
+          "configuration_sha256",
+          "budget"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "scenario_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "seed_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repetitions_per_scenario": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "independent_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric_id": {
+            "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "enum": [
+              "minimize",
+              "maximize",
+              "descriptive"
+            ]
+          },
+          "denominator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aggregation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "metric_id",
+          "definition",
+          "unit",
+          "direction",
+          "denominator",
+          "aggregation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "primary_metric_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "failure_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_plan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stopping_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "project_id",
+    "study_stage",
+    "protocol_id",
+    "protocol_sha256",
+    "code_revision",
+    "dependency_lock_sha256",
+    "input_artifacts",
+    "input_manifests",
+    "arms",
+    "scenario_ids",
+    "seed_policy",
+    "repetitions_per_scenario",
+    "independent_unit",
+    "split_policy",
+    "metrics",
+    "primary_metric_id",
+    "failure_policy",
+    "analysis_plan",
+    "stopping_rule",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

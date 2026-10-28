@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:dataset:0.1.0",
+  "title": "Dataset rights and split manifest",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "dataset_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "project_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/project_id"
+    },
+    "payload": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "source_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessed_on": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic_fixture",
+        "simulated",
+        "measured",
+        "derived",
+        "literature"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "permission_confirmed",
+            "public_domain_confirmed",
+            "restricted",
+            "unresolved"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed_uses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "redistribution": {
+          "enum": [
+            "allowed",
+            "prohibited",
+            "requires_review"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "allowed_uses",
+        "redistribution"
+      ],
+      "additionalProperties": false
+    },
+    "sensitivity": {
+      "enum": [
+        "synthetic_only",
+        "public_nonpersonal",
+        "restricted_personal",
+        "restricted_other"
+      ]
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "splits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "record_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "split_policy": {
+      "type": "object",
+      "properties": {
+        "grouping_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deduplication_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "holdout_access_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "grouping_key",
+        "time_policy",
+        "deduplication_policy",
+        "holdout_access_policy"
+      ],
+      "additionalProperties": false
+    },
+    "parent_dataset_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "project_id",
+    "payload",
+    "source_url",
+    "source_version",
+    "accessed_on",
+    "evidence_class",
+    "rights",
+    "sensitivity",
+    "row_count",
+    "splits",
+    "split_policy",
+    "parent_dataset_ids",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

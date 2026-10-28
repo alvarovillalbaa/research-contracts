@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "event_id": "fixture-event-000",
+  "run_id": "fixture-run-001",
+  "request_id": "fixture-request-001",
+  "sequence": 0,
+  "timestamp": "2026-10-28T00:00:00Z",
+  "stage": "observation_received",
+  "status": "ok",
+  "input_refs": [
+    {
+      "artifact_id": "fixture-input-001",
+      "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+      "hash_scope": "payload",
+      "locator": "toy.csv"
+    }
+  ],
+  "output_refs": [],
+  "redaction": "synthetic_no_redaction_needed",
+  "message": "Illustrative trace event only; not a log of executed application behavior."
+}

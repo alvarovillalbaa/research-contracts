@@ -1,0 +1,43 @@
+[
+  {
+    "file": "invalid/artifact.json",
+    "schema": "artifact.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/dataset.json",
+    "schema": "dataset.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/experiment.json",
+    "schema": "experiment.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/result.json",
+    "schema": "result.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/decision-request.json",
+    "schema": "decision-request.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/decision-response.json",
+    "schema": "decision-response.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/trace-event.json",
+    "schema": "trace-event.schema.json",
+    "expected": "schema_rejection"
+  },
+  {
+    "file": "invalid/result-counts.json",
+    "schema": "result.schema.json",
+    "expected": "semantic_rejection",
+    "rule": "attempted_count = valid_count + failed_count"
+  }
+]

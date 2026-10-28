@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "response_id": "fixture-response-001",
+  "request_id": "fixture-request-001",
+  "run_id": "fixture-run-001",
+  "status": "proposed",
+  "action": null,
+  "constraint_verdict": "pass",
+  "validator_version": "fixture-power-limit",
+  "uncertainty_statement": "Synthetic fixed proposal; no calibrated probability or empirical confidence estimate.",
+  "evidence_refs": [
+    {
+      "artifact_id": "fixture-input-001",
+      "sha256": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+      "hash_scope": "payload",
+      "locator": "toy.csv"
+    }
+  ],
+  "usage": {
+    "model_calls": 0,
+    "tool_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 0,
+    "spend": {
+      "amount": 0,
+      "currency": "EUR"
+    }
+  },
+  "reason": "Invented valid action for contract testing; no actuator or model was used."
+}

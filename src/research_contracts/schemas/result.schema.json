@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng-research:schema:result:0.1.0",
+  "title": "Research result record",
+  "description": "Proposed research contract; fixture examples are synthetic and are not experimental evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "result_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "project_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/project_id"
+    },
+    "experiment_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "arm_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "metric_id": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/identifier"
+    },
+    "evidence_class": {
+      "enum": [
+        "synthetic_fixture",
+        "simulated",
+        "measured",
+        "derived",
+        "literature"
+      ]
+    },
+    "scheduled_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unattempted_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unattempted_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "reason",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "attempted_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "independent_unit_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "estimate": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "reported",
+            "not_estimated"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "value",
+        "unit",
+        "method"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_estimated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "level",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "type",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "analysis_artifact": {
+      "$ref": "urn:eng-research:schema:common:0.1.0#/$defs/artifact_ref"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "result_id",
+    "project_id",
+    "experiment_id",
+    "arm_id",
+    "metric_id",
+    "evidence_class",
+    "scheduled_count",
+    "unattempted_count",
+    "unattempted_reasons",
+    "attempted_count",
+    "valid_count",
+    "failed_count",
+    "independent_unit_count",
+    "estimate",
+    "failures",
+    "analysis_artifact",
+    "limitations"
+  ],
+  "additionalProperties": false
+}
