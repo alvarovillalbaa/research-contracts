@@ -1,5 +1,6 @@
 """Verify a committed source export without installs or checkout imports (T2)."""
 
+import argparse
 from hashlib import sha256
 from importlib.metadata import version
 import io
@@ -67,6 +68,11 @@ print(json.dumps(outputs))
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/clean-export-replay.json")
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Refusing to overwrite evidence; choose a new --output")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     archive = subprocess.check_output(["git", "archive", "--format=tar", revision], cwd=ROOT)
     with TemporaryDirectory(prefix="fnd01-release-export-") as directory:
@@ -76,7 +82,7 @@ def main():
         completed = subprocess.run([sys.executable, "-I", "-c", ISOLATED_CHECK, str(export)],
                                    cwd=export, check=True, text=True, capture_output=True)
     report = {"status": "PASS", "source_revision": revision,
-              "python_version": sys.version.split()[0], "python_executable": sys.executable,
+              "python_version": sys.version.split()[0], "python_executable_name": Path(sys.executable).name,
               "dependencies": {name: version(name) for name in
                   ("jsonschema", "referencing", "jsonschema-specifications", "attrs", "rpds-py")},
               "source_sha256": {str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest()
@@ -84,7 +90,7 @@ def main():
                   if path.is_file() and "__pycache__" not in path.parts},
               "mode": "gitless isolated source export; existing pinned dependency environment; no install",
               "checks": json.loads(completed.stdout)}
-    target = ROOT / "docs/results/2026/10-28/clean-export.json"
+    target = args.output
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("x") as stream:
         json.dump(report, stream, indent=2)
