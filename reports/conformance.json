@@ -1,0 +1,1750 @@
+{
+  "protocol_id": "FND-01-conformance-1",
+  "freeze": {
+    "commit": "2141c2f71f74566f93b913213c56b186e2415b64",
+    "frozen_at": "2026-10-28T22:09:06.998701Z",
+    "files": {
+      "experiments/README.md": "feed70fd67581f1735623edcf470ce2c8fe6e0fa58232cfa96162239dea2f654",
+      "experiments/cases.json": "738c5bd37bfbd8297fb0039196d316b4448a65f07c79d72bad637dee47faf52a",
+      "experiments/fixtures/artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+      "experiments/fixtures/dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+      "experiments/fixtures/decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+      "experiments/fixtures/decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+      "experiments/fixtures/experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+      "experiments/fixtures/fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+      "experiments/fixtures/fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+      "experiments/fixtures/result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+      "experiments/fixtures/toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+      "experiments/fixtures/trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+      "experiments/protocol.json": "604e158a1048cd3f0368130866614c7ad117580db614f86e2d6d9335997328b1",
+      "experiments/run_conformance.py": "d6286fd032cd27dfe6e8928192bed8394f274a10b49f5fd62922d1342cd8d9d0"
+    }
+  },
+  "executed_at": "2026-10-28T22:09:14.437237Z",
+  "implementation_revision": "35eecf7971b98b099d61cb5157974f1bee92b39d",
+  "implementation_worktree_status": [],
+  "python_version": "3.12.14",
+  "study_status": "completed",
+  "registered_invariants_pass": true,
+  "prior_default_report_exists": false,
+  "scope": "Portable evidence interchange only. Passing does not prove truthful provenance, rights authorization, physical correctness, or general effectiveness on research data.",
+  "uncertainty": "No confidence intervals or p-values: this is a fixed, small, nonrandom corpus with correlated variants, so population sampling intervals would be misleading.",
+  "manual_review": "Not performed: no independent human reviewers are available. There is no documentation-only comparator or claim about human checking performance.",
+  "overall": {
+    "scheduled": 41,
+    "valid_scheduled": 11,
+    "invalid_scheduled": 30,
+    "structure_only": {
+      "invalid_detected": 8,
+      "invalid_missed": 22,
+      "valid_accepted": 11,
+      "valid_false_rejections": 0,
+      "execution_failures": 0,
+      "rejected_with_actionable_issues": 8
+    },
+    "combined": {
+      "invalid_detected": 30,
+      "invalid_missed": 0,
+      "valid_accepted": 11,
+      "valid_false_rejections": 0,
+      "execution_failures": 0,
+      "rejected_with_actionable_issues": 30
+    },
+    "paired_invalid": {
+      "both": 8,
+      "structure_only": 0,
+      "combined_only": 22,
+      "neither": 0,
+      "execution_failure": 0
+    }
+  },
+  "families": {
+    "artifact": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "budget": {
+      "scheduled": 1,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 1,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 1,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 1,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 1
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 1,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "bundle": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "chronology": {
+      "scheduled": 2,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 2,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 2,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 2,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 2
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 2,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "dataset": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "decision-request": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "decision-response": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "denominator": {
+      "scheduled": 3,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 3,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 3,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 3,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 3
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 3,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "evidence-class": {
+      "scheduled": 2,
+      "valid_scheduled": 2,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 2,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 2,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "experiment": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "identity": {
+      "scheduled": 4,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 4,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 4,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 4,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 4
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 4,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "path": {
+      "scheduled": 4,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 4,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 4,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 4,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 4
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 4,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "provenance": {
+      "scheduled": 2,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 2,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 2,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 2,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 2
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 2,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "result": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "rights": {
+      "scheduled": 2,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 1,
+      "structure_only": {
+        "invalid_detected": 1,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 1
+      },
+      "combined": {
+        "invalid_detected": 1,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 1
+      },
+      "paired_invalid": {
+        "both": 1,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "split": {
+      "scheduled": 3,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 3,
+      "structure_only": {
+        "invalid_detected": 1,
+        "invalid_missed": 2,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 1
+      },
+      "combined": {
+        "invalid_detected": 3,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 3
+      },
+      "paired_invalid": {
+        "both": 1,
+        "structure_only": 0,
+        "combined_only": 2,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "structure": {
+      "scheduled": 6,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 6,
+      "structure_only": {
+        "invalid_detected": 6,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 6
+      },
+      "combined": {
+        "invalid_detected": 6,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 6
+      },
+      "paired_invalid": {
+        "both": 6,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "trace": {
+      "scheduled": 2,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 2,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 2,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 2,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 2
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 2,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "trace-event": {
+      "scheduled": 1,
+      "valid_scheduled": 1,
+      "invalid_scheduled": 0,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 0,
+        "invalid_missed": 0,
+        "valid_accepted": 1,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 0,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    },
+    "unit": {
+      "scheduled": 2,
+      "valid_scheduled": 0,
+      "invalid_scheduled": 2,
+      "structure_only": {
+        "invalid_detected": 0,
+        "invalid_missed": 2,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 0
+      },
+      "combined": {
+        "invalid_detected": 2,
+        "invalid_missed": 0,
+        "valid_accepted": 0,
+        "valid_false_rejections": 0,
+        "execution_failures": 0,
+        "rejected_with_actionable_issues": 2
+      },
+      "paired_invalid": {
+        "both": 0,
+        "structure_only": 0,
+        "combined_only": 2,
+        "neither": 0,
+        "execution_failure": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "V01",
+      "family": "artifact",
+      "kind": "artifact",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 60236333
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 931666
+      }
+    },
+    {
+      "case_id": "V02",
+      "family": "dataset",
+      "kind": "dataset",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 696958
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 1083000
+      }
+    },
+    {
+      "case_id": "V03",
+      "family": "experiment",
+      "kind": "experiment",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 945917
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 2457792
+      }
+    },
+    {
+      "case_id": "V04",
+      "family": "result",
+      "kind": "result",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 474708
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 882792
+      }
+    },
+    {
+      "case_id": "V05",
+      "family": "decision-request",
+      "kind": "decision-request",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 630583
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 1473167
+      }
+    },
+    {
+      "case_id": "V06",
+      "family": "decision-response",
+      "kind": "decision-response",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 440000
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 806625
+      }
+    },
+    {
+      "case_id": "V07",
+      "family": "trace-event",
+      "kind": "trace-event",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 387833
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 726375
+      }
+    },
+    {
+      "case_id": "V08",
+      "family": "evidence-class",
+      "kind": "artifact",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 359750
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 746917
+      }
+    },
+    {
+      "case_id": "V09",
+      "family": "evidence-class",
+      "kind": "artifact",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 373417
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 734250
+      }
+    },
+    {
+      "case_id": "V10",
+      "family": "rights",
+      "kind": "dataset",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 578000
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 948333
+      }
+    },
+    {
+      "case_id": "V11",
+      "family": "bundle",
+      "kind": "bundle",
+      "expected_valid": true,
+      "defect": null,
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3712792
+      },
+      "combined": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 11752625
+      }
+    },
+    {
+      "case_id": "S01",
+      "family": "structure",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Missing artifact identity",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'artifact_id' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 353291
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'artifact_id' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 507750
+      }
+    },
+    {
+      "case_id": "S02",
+      "family": "rights",
+      "kind": "dataset",
+      "expected_valid": false,
+      "defect": "Missing explicit rights state",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "/rights",
+            "message": "'status' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 563458
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "/rights",
+            "message": "'status' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 723500
+      }
+    },
+    {
+      "case_id": "S03",
+      "family": "structure",
+      "kind": "experiment",
+      "expected_valid": false,
+      "defect": "Missing protocol digest",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'protocol_sha256' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 883500
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'protocol_sha256' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 1714208
+      }
+    },
+    {
+      "case_id": "S04",
+      "family": "structure",
+      "kind": "result",
+      "expected_valid": false,
+      "defect": "Missing metric identity",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'metric_id' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 495167
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'metric_id' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 637958
+      }
+    },
+    {
+      "case_id": "S05",
+      "family": "structure",
+      "kind": "decision-request",
+      "expected_valid": false,
+      "defect": "Missing policy version",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'validator_version' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 721125
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'validator_version' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 959500
+      }
+    },
+    {
+      "case_id": "S06",
+      "family": "structure",
+      "kind": "decision-response",
+      "expected_valid": false,
+      "defect": "Abstain status still proposes an action",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.type",
+            "path": "/action",
+            "message": "{'power_W': 10} is not of type 'null'"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 458708
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.type",
+            "path": "/action",
+            "message": "{'power_W': 10} is not of type 'null'"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 656709
+      }
+    },
+    {
+      "case_id": "S07",
+      "family": "structure",
+      "kind": "trace-event",
+      "expected_valid": false,
+      "defect": "Unknown trace stage",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.enum",
+            "path": "/stage",
+            "message": "'unregistered_execution' is not one of ['observation_received', 'retrieval', 'model_call', 'tool_call', 'validation', 'fallback', 'completion']"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 360125
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.enum",
+            "path": "/stage",
+            "message": "'unregistered_execution' is not one of ['observation_received', 'retrieval', 'model_call', 'tool_call', 'validation', 'fallback', 'completion']"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 521458
+      }
+    },
+    {
+      "case_id": "M01",
+      "family": "unit",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Ambiguous unit despite nonempty string",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 339375
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "unit.ambiguous",
+            "path": "/units/power_W",
+            "message": "Declare an explicit unit or 'dimensionless'"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 726792
+      }
+    },
+    {
+      "case_id": "M02",
+      "family": "chronology",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "UTC record convention violated by nonzero offset",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 341750
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "time.utc",
+            "path": "/provenance/created_at",
+            "message": "Timestamp must explicitly use UTC"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 733958
+      }
+    },
+    {
+      "case_id": "M03",
+      "family": "provenance",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Declared payload digest does not match bytes",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 338125
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "payload.digest",
+            "path": "/payload_path",
+            "message": "SHA-256 differs from the referenced raw bytes"
+          },
+          {
+            "code": "payload.digest",
+            "path": "/payload_path",
+            "message": "SHA-256 differs from the referenced raw bytes"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 732875
+      }
+    },
+    {
+      "case_id": "M04",
+      "family": "path",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Relative path escapes allowed root",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 512834
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          },
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 442500
+      }
+    },
+    {
+      "case_id": "M05",
+      "family": "path",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Network payload locator is forbidden by offline local-root validation",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 396666
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          },
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 581916
+      }
+    },
+    {
+      "case_id": "M06",
+      "family": "path",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Symlink escapes allowed root",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 369250
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Reference resolves outside the allowed root"
+          },
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Reference resolves outside the allowed root"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 795959
+      }
+    },
+    {
+      "case_id": "M07",
+      "family": "split",
+      "kind": "dataset",
+      "expected_valid": false,
+      "defect": "Record occurs in both train and test",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 557125
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "split.overlap",
+            "path": "/splits",
+            "message": "Record IDs must belong to only one split"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 1241416
+      }
+    },
+    {
+      "case_id": "M08",
+      "family": "split",
+      "kind": "dataset",
+      "expected_valid": false,
+      "defect": "Split members do not reconcile with declared row count",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 566333
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "split.count",
+            "path": "/splits",
+            "message": "Split membership must account for every declared row"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 942583
+      }
+    },
+    {
+      "case_id": "M09",
+      "family": "identity",
+      "kind": "experiment",
+      "expected_valid": false,
+      "defect": "Primary metric is not declared",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 907208
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "metric.undefined",
+            "path": "/primary_metric_id",
+            "message": "Primary metric must have a definition"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 2275125
+      }
+    },
+    {
+      "case_id": "M10",
+      "family": "provenance",
+      "kind": "experiment",
+      "expected_valid": false,
+      "defect": "Code revision is a mutable alias",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 917875
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "version.mutable",
+            "path": "/code_revision",
+            "message": "Mutable aliases do not identify an immutable version"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 2315333
+      }
+    },
+    {
+      "case_id": "M11",
+      "family": "identity",
+      "kind": "experiment",
+      "expected_valid": false,
+      "defect": "Duplicate arm identities",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 1089000
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "arm.duplicate",
+            "path": "/arms",
+            "message": "Arm IDs must be distinct"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 2906208
+      }
+    },
+    {
+      "case_id": "M12",
+      "family": "denominator",
+      "kind": "result",
+      "expected_valid": false,
+      "defect": "Valid plus failed attempts differs from attempted count",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 487291
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "result.count",
+            "path": "/attempted_count",
+            "message": "attempted_count must equal valid_count + failed_count"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 845875
+      }
+    },
+    {
+      "case_id": "M13",
+      "family": "denominator",
+      "kind": "result",
+      "expected_valid": false,
+      "defect": "Attempted plus unattempted differs from scheduled count",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 488292
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "result.count",
+            "path": "/scheduled_count",
+            "message": "scheduled_count must equal attempted_count + unattempted_count"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 886375
+      }
+    },
+    {
+      "case_id": "M14",
+      "family": "denominator",
+      "kind": "result",
+      "expected_valid": false,
+      "defect": "Failure reasons omit the failed attempt",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 475625
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "result.count",
+            "path": "/failures",
+            "message": "Failure reason counts must reconcile with failed_count"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 871834
+      }
+    },
+    {
+      "case_id": "M15",
+      "family": "chronology",
+      "kind": "decision-request",
+      "expected_valid": false,
+      "defect": "Deadline precedes observation",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 631125
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "time.deadline",
+            "path": "/deadline",
+            "message": "Deadline must follow observation time"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 1547000
+      }
+    },
+    {
+      "case_id": "M16",
+      "family": "identity",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Response references another request",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3944583
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "identity.decision",
+            "path": "/decision-response/request_id",
+            "message": "Response must preserve request identity and validator version"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 12014209
+      }
+    },
+    {
+      "case_id": "M17",
+      "family": "budget",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Tool-call usage exceeds the request budget",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3702958
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "budget.exceeded",
+            "path": "/decision-response/usage/tool_calls",
+            "message": "Usage exceeds request budget"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 11732333
+      }
+    },
+    {
+      "case_id": "M18",
+      "family": "trace",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Distinct events share sequence number",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3667542
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "trace.sequence",
+            "path": "/trace-events/1/sequence",
+            "message": "Sequence must strictly increase within a run"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 11493791
+      }
+    },
+    {
+      "case_id": "M19",
+      "family": "trace",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Tool call occurs after completion",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3764792
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "trace.stage_order",
+            "path": "/trace-events/1/stage",
+            "message": "Successful completion requires validation"
+          },
+          {
+            "code": "trace.stage_order",
+            "path": "/trace-events/2/stage",
+            "message": "Trace starts with one observation and ends at completion"
+          },
+          {
+            "code": "trace.incomplete",
+            "path": "/trace-events",
+            "message": "Trace ('fixture-run-001', 'fixture-request-001') has no final completion"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 11460917
+      }
+    },
+    {
+      "case_id": "M20",
+      "family": "identity",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Result metric is absent from associated experiment",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 3806542
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "metric.undefined",
+            "path": "/result/metric_id",
+            "message": "Result metric has no experiment definition"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 12035542
+      }
+    },
+    {
+      "case_id": "M21",
+      "family": "path",
+      "kind": "artifact",
+      "expected_valid": false,
+      "defect": "Absolute external-root payload path",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 367208
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          },
+          {
+            "code": "path.unauthorized",
+            "path": "/payload_path",
+            "message": "Only plain relative paths without traversal or URI syntax are allowed"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 372583
+      }
+    },
+    {
+      "case_id": "M22",
+      "family": "split",
+      "kind": "dataset",
+      "expected_valid": false,
+      "defect": "Missing split-lineage policy",
+      "structure_only": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'split_policy' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 550875
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "schema.required",
+            "path": "",
+            "message": "'split_policy' is a required property"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 713291
+      }
+    },
+    {
+      "case_id": "M23",
+      "family": "unit",
+      "kind": "bundle",
+      "expected_valid": false,
+      "defect": "Result unit differs from experiment metric unit",
+      "structure_only": {
+        "rejected": false,
+        "issues": [],
+        "error": null,
+        "actionable": false,
+        "elapsed_ns": 4013208
+      },
+      "combined": {
+        "rejected": true,
+        "issues": [
+          {
+            "code": "metric.unit",
+            "path": "/result/estimate/unit",
+            "message": "Result and experiment metric units differ"
+          }
+        ],
+        "error": null,
+        "actionable": true,
+        "elapsed_ns": 12203334
+      }
+    }
+  ],
+  "elapsed_ns": 501079334
+}

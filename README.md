@@ -71,6 +71,11 @@ git diff --check
 ```
 
 The frozen corpus is separate from tests and implementation fixtures. Its
+study runner requires the repository's Git history to verify the preregistered
+commit. A gitless source distribution can run the CLI, tests and consumers;
+`scripts/verify_release.py` verifies a clean export from a Git checkout and
+replays the archived study outcomes without claiming a fresh holdout.
+The study's
 results describe a small synthetic conformance study and two local consumer
 integrations. They do not establish general detection rates, physical validity,
 external user onboarding time or production readiness. This repository
