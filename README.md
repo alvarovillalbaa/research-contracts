@@ -1,6 +1,6 @@
 # research-contracts
 
-Last updated: 2026-10-28
+Last updated: 2026-11-16
 
 FND-01 v0.1.0: portable research evidence schemas and a read-only, offline
 validator. Seven contracts cover artifacts, datasets, experiments, results,
@@ -54,6 +54,12 @@ The CLI equivalent is `research-contracts validate-bundle bundle.json --root ROO
 See the [invariant catalog](docs/semantics/README.md) for what individual versus
 linked validation establishes and how bindings work. Validation never writes
 normalized records or silently migrates units.
+
+An explicit [manifest closure profile 0.2.0](successors/manifest-closure-v0.2.0/README.md)
+adds strict linked JSON parsing and bounded transitive standard-reference
+checks while retaining the immutable 0.1.0 wire schemas and old API. Its
+[migration record](docs/migrations/manifest-closure-0.2.0.md) defines the stronger
+acceptance boundary; existing consumers are not automatically migrated.
 
 Start with the [two consumer demonstrations](examples/README.md),
 [migration policy](docs/migrations/README.md), [frozen conformance protocol](experiments/protocol.json)
