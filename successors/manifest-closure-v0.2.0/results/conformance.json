@@ -1,0 +1,2217 @@
+{
+  "all_expected": true,
+  "caller_root_writes": false,
+  "case_count": 18,
+  "cases": [
+    {
+      "case_id": "simple",
+      "expected_valid": true,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": true,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [],
+        "input_sha256": "ce59b56648c5cdf9f7f43e1766701865763e98fdb72489a2e251e6ee46449cef",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 732,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": true
+      }
+    },
+    {
+      "case_id": "diamond",
+      "expected_valid": true,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "left.json": "9d991339150bd96ec500f323207a96884edf2c35d6246d64d794f2c867f61534",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "right.json": "ed4369992cdafb303168817b62e904a783dc847704a242a48b0411c8c962f8d7",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": true,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [],
+        "input_sha256": "b423d3f8bc91081e097bbd57fca1598486ae9be2dde4af33032ea3fd9781777d",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 3651,
+        "manifest_count": 3,
+        "manifest_references": 4,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": true
+      }
+    },
+    {
+      "case_id": "duplicate-identity",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "probe.json": "47b15dad9b5f46eac41b426bec2074038786b2e9e4eec56149346ea4995e1044",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.json",
+            "message": "Referenced manifest must be unambiguous finite JSON object data",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "0a513a785450402c5afc941eabf626c7312a3717092bff0b1ed7baffffa0e556",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 687,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "duplicate-unit",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "probe.json": "48df0eeaebec45b4fd4fc4ccce3ebb5743033b17f6f609509dbacbd76243f69d",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.json",
+            "message": "Referenced manifest must be unambiguous finite JSON object data",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "75758cef3507f3eb1a9ca461205156f6152046a92d7d766f835bc6accb059519",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 671,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "transitive-payload-drift",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "hidden.csv": "ef4d2088913cf55d19c81a418024e7c9e69649a7e6bb2482b1de1a299ae9b107",
+        "leaf.json": "78cbab64263edbbd8f972796b223a03e092969b1e7cadff1a4dd9ee6ef78ffcc",
+        "middle.json": "52a481ffdec08cc936ccca9a2fda077300e0c143871b1670267cd87b4210aea9",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "payload.digest",
+            "message": "SHA-256 differs from the referenced raw bytes",
+            "path": "/experiment/input_manifests/0/payload/payload_path"
+          }
+        ],
+        "input_sha256": "6b09782f8d120b8b2f17e37af9d7cfad49233ed7306446c457beb788771a0f54",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 2188,
+        "manifest_count": 2,
+        "manifest_references": 2,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "untyped",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+        "untyped.json": "ded3538eefe822a4dd635553a1a01b46a08e981e790276518a7b061334175700"
+      },
+      "legacy_codes": [
+        "manifest.unknown"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.kind",
+            "message": "Referenced manifest must identify a known FND-01 contract",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "543e17b916e4b60cdd33d5815b5ba6ac9e8800466fa6d65614fabf57e050142d",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 35,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "unsupported-version",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "incompatible.json": "e49ce3f32ab14f9e2c2d967cb3358d433c44149618e4fececc71888f2fb63033",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "schema.const"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "schema.const",
+            "message": "'0.1.0' was expected",
+            "path": "/experiment/input_manifests/0/schema_version"
+          }
+        ],
+        "input_sha256": "538456aadd755e21dd1dec9c4870b859bacd988b4d1cfe0bc7519c434bc2b1a6",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 732,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "nonfinite-constant",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "probe.json": "149ed16f1cbea12ce207cf0f8761b7b0c4e98bf7a11e303f14d17340f4afc4b2",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "number.nonfinite",
+        "schema.additionalProperties"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.json",
+            "message": "Referenced manifest must be unambiguous finite JSON object data",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "cdf6b482f4e176df66d8597155325a2efdab05dceb6847682c9dba9ca6a4f18e",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 672,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "exponent-overflow",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "probe.json": "4c872ccf31399d2c993bbc8a2573e37f015bd1fdc3b8732b807a4e67ec207c06",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "number.nonfinite",
+        "schema.additionalProperties"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "schema.additionalProperties",
+            "message": "Additional properties are not allowed ('overflow' was unexpected)",
+            "path": "/experiment/input_manifests/0"
+          },
+          {
+            "code": "number.nonfinite",
+            "message": "JSON numbers must be finite",
+            "path": "/experiment/input_manifests/0/overflow"
+          }
+        ],
+        "input_sha256": "15bf850b3d5691aec1a050a4e1c2cc751441a2cdf431b09b9528399e86ffeaa5",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 674,
+        "manifest_count": 1,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "digest-drift",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "payload.digest"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.digest",
+            "message": "Manifest SHA-256 differs from its referenced bytes",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "03930fdb3e0c41effb68cedcc43595daef33c4eda761ee3b837014c9e4aa5df5",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 0,
+        "manifest_count": 0,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "missing-file",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "path.unauthorized"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.path",
+            "message": "Manifest is missing or outside the caller root",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "2679fd189f62afa34845a71f9b147cc069d2bd819913d1dfb374cd221bbc332e",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 0,
+        "manifest_count": 0,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "symlink-escape",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "path.unauthorized"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.path",
+            "message": "Manifest is missing or outside the caller root",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "6e765d3da9350442328f14db5347c8c0d65caf514b40dbd8a8050a5fcd09c363",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 0,
+        "manifest_count": 0,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "traversal",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [
+        "path.unauthorized"
+      ],
+      "legacy_valid": false,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.path",
+            "message": "Manifest is missing or outside the caller root",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "8738d43884f0cfe6c71ea5bca5b59995041ba5ee55b0a39f2fb935ab2bf22da6",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 0,
+        "manifest_count": 0,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "cycle",
+      "expected_valid": false,
+      "inputs": {
+        "a.json": "90a52b6f304b022d0a7c35b56c420771c28773055e12dac2f3234dc4de6bba69",
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "b.json": "08f0617c68809b3dca46064c53de14c6d1f10111103ff9113a53b5c6789e399c",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.cycle",
+            "message": "Manifest references form an active ancestry cycle",
+            "path": "/experiment/input_manifests/0/payload/payload"
+          }
+        ],
+        "input_sha256": "7d83aef9d85a4f0d082bad52840d063a1aebb010f6b277c1567a692eed25ae16",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 2879,
+        "manifest_count": 2,
+        "manifest_references": 3,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "depth",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "chain-0.json": "5e6aab22184cf3830dd74bcdc38f05c2c17cd8d1a9f76e38b2636517d90d6e7f",
+        "chain-1.json": "0646549020874b99ff3fc4e64a5d9d1603f3a0f2e5af0b428a38140fb64044c1",
+        "chain-10.json": "31edaabfecd6e89b457c0e9a5c66570c6dfff992aa95c3c275cf5f34c5ab5f59",
+        "chain-11.json": "25b81f69d27f257119133be3d03391661c0a8ef57df4696c9bf56c917c926f86",
+        "chain-12.json": "5d0a97817cf8b1bddb359c40e33b4d23f289873224f6e62b5956ca55f5b9cb68",
+        "chain-13.json": "d45651c82883726d3d44b898d63d680585dac8fa69237d84f30f857ea02e0ed8",
+        "chain-14.json": "28cf9494639a83120192fe755c2478b47f0a3cfd15d35d3a33737e7d60116ab1",
+        "chain-15.json": "00b41802f6b6ff6cec62907a336f40e5dc10afc64007d3212c6ba9c725a082ee",
+        "chain-2.json": "a38b1b41d6f087f528f283c39236edf3c4a5b6d350e011d73bb58e733b7818bf",
+        "chain-3.json": "2e2e68cbb1ffb60f886821129fe70a4270125468fb44a2215ca7642db44e8613",
+        "chain-4.json": "59b719f3b8871c5e568b668632bcdbbd499d6c4c0e1f73c34d2eb04ff4b2d588",
+        "chain-5.json": "8a85d55ce9e2490f8f06729c65558d6ae5bafe389295e310999783f3fef4b37d",
+        "chain-6.json": "7fd9846afcaf02b3190ba52e4b97137acb3660f61468601805fd11365b4714b0",
+        "chain-7.json": "34a7b2e0fbf2bc8e036e6835a5c412973b3a53a060f42650354aede6b3540d21",
+        "chain-8.json": "dd75a49436618c05ba74711ce1a4e7986bf43208a66b6c2fc3ebc62f1d9b7735",
+        "chain-9.json": "62843f36fae7b1e415d6fb7d623f165f1fb8bed9a9aea88bbc9cbbdf06aa750f",
+        "chain-leaf.json": "c3ce1dda813d3b4822b30546a0abc748e68f500ca62f1b0b8ee5dbf165df8f43",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.depth",
+            "message": "Manifest graph exceeds the depth budget",
+            "path": "/experiment/input_manifests/0/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload/payload"
+          }
+        ],
+        "input_sha256": "e279ea25d830647b1c1e0d7fb32e44a2b4539df63dbd3c7abb33b2004849345c",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 23382,
+        "manifest_count": 16,
+        "manifest_references": 17,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "count",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "count-0.json": "a39433834807ea8ac7b96d9af956e66fbba08ed84f84cce19ff5e74525f0e42e",
+        "count-1.json": "b801255d72d8de2e2c63d9e1d928d48834db2f83e6475d328f4ab7ae7bf4933e",
+        "count-10.json": "f1e8dae1fc3bb5174d8aaa47e520c17e060870a7eff7d25a263b1bb4831c6faf",
+        "count-100.json": "08c232c06a72ca843f91c4ca0f99173b45307f2b6ef55dda25713572f0419d83",
+        "count-101.json": "2d8168cc1a5daea0f55da57e93a89636ae3ccbf578616f1f137dc54dc21780d0",
+        "count-102.json": "7f67571182e65367b0445aa37536e6346db7e5f63deac806c356c850d3542665",
+        "count-103.json": "e4f5757f89fba0dc67f12e604a49d5383a199255ad71c59be769c46f86ded6ad",
+        "count-104.json": "542dbc420160e2e4ef041ad28e127e6864a0b5e9358084732ea144f6a365d1b0",
+        "count-105.json": "04e836f279e36ee11e1777327ab84eec14626c3ce271dce5d1f9878cf05d1135",
+        "count-106.json": "e6ac58198287747a12788bade3589df025755032a1c8a44894bba52b4ac3f7f0",
+        "count-107.json": "56bd25004015fb7584bd0f2bf3e0b8f074c51bc290ed6ed6b96af018cb1b0599",
+        "count-108.json": "3c5bb7bccc8d4e0346abcfb97f0ed0426270aea1f51a730cf96420031bb88335",
+        "count-109.json": "98999e8c293afc9b74fa578e5b5df8dfe91bc9a221d3b3ee23722c66c61d6f95",
+        "count-11.json": "2a83976929c0743eb084692e9cccb82c4b0c66d072a29617fcfab5bbd2d1ba52",
+        "count-110.json": "de181d751adf53070ab029895bc9bcca9f412a6b4d6ac27c1dbbf9727048e8c7",
+        "count-111.json": "eac33274a82a9961bd708c39ecda43d77995682b2e0088784f2f0ca9514fee77",
+        "count-112.json": "24f9abdcd38bbde42334842e9c28b9d500c77b9216c4e152623603634ce77019",
+        "count-113.json": "8ec98bc7c4bfbc387c5fe47423934ec1ebc0add5f627890a54f2344763734b85",
+        "count-114.json": "2861cc031a4f96250dcea9a2f517bc0a21a2669d190eb266e911694474069324",
+        "count-115.json": "64c2005b25fd3c4af760471e4ff62529f89d27f082d152d61350b6d6dbdc0388",
+        "count-116.json": "7d7d6d3cd77b065b9abdc46d0a00dd81654b01feeabd8d829e0886b0f6da0a49",
+        "count-117.json": "41d8dbfb18ba83b21b2f609ac8bdd0ba83e8dfd2ad3e24796abcabcb0eb508ed",
+        "count-118.json": "06c29c633dedad98b903858b8f42dd09a590b4fc73d1ddc4bdfb45de95b7e0a2",
+        "count-119.json": "08bcee00d94377a4e9080d5ccf912f3ed4da6ecb67155bb96fb4920f2a8f02fe",
+        "count-12.json": "2d90ab29e346938ca742fcb9a043ba46ee3458b8e0c4a736201901a98e9b6371",
+        "count-120.json": "ecb19fb0dece26db13d34f9eedd2802ae88257053312f1cb40ecb7a5a4d722ce",
+        "count-121.json": "b3eb564174e971c94e9cb989030906c2c5753a2be75bb94c55240aabeda24f48",
+        "count-122.json": "d6a6788829a0b8cef2dd50ca29b46f60d626bdfcc1a6bac579682a69a5e5ea1b",
+        "count-123.json": "c81e0cb68190bd702f3defadf4300ca65316cf60d6603a57889639a5bf8d9578",
+        "count-124.json": "b6854559f64d16c3f1c87c9ffdb1f8b34fda14d81bbd3cdf6539d60804651bb1",
+        "count-125.json": "d4e19e32556325c2d1c63fcb9fcc2f7ba0256d34426d4c4dd59dd153332a34e1",
+        "count-126.json": "af5efaee3c4534703df567866b065a630a741aeab54db600e07b928500a89885",
+        "count-127.json": "88d09c4a67475b95e8be3d9109af6aa18a4298b0f6e0c5256c35a6d257df735a",
+        "count-128.json": "06c4da8b07e71a8374c615b5b9e964f3ebf4bb832a13f7266dcd1a4489d807bb",
+        "count-13.json": "2f366430cd7b5af2d63368bdbbc0020fa09795121c71db598684666f94abbdd3",
+        "count-14.json": "665e97ed3d1db0af29984bf3ec5cd3ee8201337b8476d9bbcf34f080b440acd8",
+        "count-15.json": "31aa6dedfee44da86cd104c14c74b7830ba4fd76cbc282313b0e2ecbadbb626e",
+        "count-16.json": "fa46bdf9f5b69e858232a794bcd4fa82ef028bf6fbacc4517cd71fc9f1426976",
+        "count-17.json": "a33ed5528f7912c64153e6109e8453877d42518ef0df259e0f2f66f91e82e73a",
+        "count-18.json": "884c0638688a2d7ac9b37ad8cd151b90d8448761f0f45b1b13b652566f9fceed",
+        "count-19.json": "60043f763735a999938e2c7c131f1fd4d1b3033fe5a8ff45101f1bc5e319183a",
+        "count-2.json": "4bdb06955bf755741de1eb6667f03dce8ee39abc6f3ac3c28c85fb967e12e619",
+        "count-20.json": "e5e962a91ef3c51861b70a89ca82defe08093ae30012e2b50a661b82cb849226",
+        "count-21.json": "898789578310ef04d11c984d4717378242fa27ab9a53a4edbccee0b776a9a442",
+        "count-22.json": "c6749c811eb74f83dbfcccc1b7fe73167326f9c3b2ea18ab3414167ec76f4b89",
+        "count-23.json": "3b151309c90cdd1cc9d0091fe0e9ee3637ad325a9acce33a0acfbf97b7364006",
+        "count-24.json": "1215bb17764c05791cdbea304970997f6fee8d880aab3660a81ad1eeadcc6601",
+        "count-25.json": "d0199559227e8aa7e31e1818f3d566edbd6cdba016608908ae91c8235f25ba58",
+        "count-26.json": "70b05a5e8edaa3b685fadcf4ff35b84b34526a384015881699974f27bbde75de",
+        "count-27.json": "6d78bf2ae3530f23e970fd3d996b2e43316741ce8a3883237fd6384dd252745a",
+        "count-28.json": "d8085371fe5f62273bce747c18a8a6863b9cf07a84b5873ce5ba75ecdca1412e",
+        "count-29.json": "eaf6c0ac28dd2ade9b4bec51062ff8def9188a2ce39ee4e3f57c2fc778cb2010",
+        "count-3.json": "f81914bfefbf87428be29c2a46d5f39aea4b8861ac6a2f5cbf5d9bc1d2b09b90",
+        "count-30.json": "56d83efa79338eb8ba698dbc46c90f6ddf7e01298277f046c9e6c9a0223d25ba",
+        "count-31.json": "2d6032c7cea86248c1d44a91b7890e10d5ce8b1eec7982f2ac4e040d7f9ef62c",
+        "count-32.json": "df14f87e8c014081f6b2ca99f14bd8511825c9c0097e8d52f582ac5480492b49",
+        "count-33.json": "69ab56b308b73b926db545ddc87ba203e9f60596987c7b110f39bff89e29f15f",
+        "count-34.json": "d44fd64aee9772c6924d3121baabdc2e4818dfbb7e0a6b9d439fe4a22e9f3dbb",
+        "count-35.json": "f87821263944c7cff118ce78efe79960a805754c957e091b4786f9c40d15bb9e",
+        "count-36.json": "40261ced751da4f29c194dbc66fd1e1e03df96541190675e911d11952aeb5479",
+        "count-37.json": "4388514ff95830cebe5f377a89a7480f3f8393e14e3f4c739b3d3261f81a59de",
+        "count-38.json": "50f9a0b0e9d41965823f9eb32bab657e5feff1a87e336c64e443b47b26e43fa6",
+        "count-39.json": "5f7235a80b7842e686973cb086ea98bd2ccec4766d37c1a825d52dfbf2854e2a",
+        "count-4.json": "2922f342c2d87ff4fc3b4d78e24e0bb13c7bc304adb194a2a62ef1ddcd640b71",
+        "count-40.json": "7f95cac86ef0ef0a64aa8e68d9b96966895db75794ac8d8a028ba478b3127d9a",
+        "count-41.json": "c5d0fe60fee9739cc182330648a5e314126b1decaac13da47c56c8bb5b60c642",
+        "count-42.json": "172496307368b25c11dd50cb1c0a8ec73c6f73e6284c7aa53032ca004ff977c2",
+        "count-43.json": "52d1332dd93ea472084d9897990ac54d52b2b75d2198d56c27867c108adc4607",
+        "count-44.json": "483f73eb7b04c6ac37ecdb1fc77f4d2b3c2034e336a4047e1ff30ab2c5ac2352",
+        "count-45.json": "fab26eb17cd6c74f95841c897fbaa69c478103df7b8789ebfe0c20920da0e20d",
+        "count-46.json": "a700b0b758b0000e62ca7b36302c61f1f5a2c5a4a7e04274f5bca2ac9b29c2c1",
+        "count-47.json": "b90d33d20818d2f786fc766667d89f40cabaeb1de8c29484d5aae5800735a847",
+        "count-48.json": "89c11c63702bfa49a910b24f215736b4876e08688eacd6c6a6c72ac681b7e182",
+        "count-49.json": "dcc6ad291408e17b2c725258ae56c270e25af04013b314a15a2f28d69477c526",
+        "count-5.json": "45615ed89aed7d483bee216311844a1d18bfc754b964d81afdbd67e58a77a116",
+        "count-50.json": "ce0132c446ec729cc7a9f2080478327194403787c055c205e7285804be688333",
+        "count-51.json": "e4df0083ad2c2bea42622b24a5a678f9e24f3d71508b4dc4d582b90d107948b4",
+        "count-52.json": "7b8ca7252767a17742eab640087b31e98bd26d2be054e83bd4e8b1e599eee12d",
+        "count-53.json": "3c36cbbc5943810ad5332a69558b026354fc10e6d8763d35e07f4dd502550397",
+        "count-54.json": "59b00289612fc7755ac57cf7246221107ced335c658d1032bba3a547c6c0b5a7",
+        "count-55.json": "aff0c06d25db505dff4a3aa4780d017e4cbce12bcacf9ef6662000de8ac67ee3",
+        "count-56.json": "ef96ab053c40ad0d50ed560cd2d42980568d66b1acd64c43cd73276c7039e4f9",
+        "count-57.json": "eada65c3508197d63edf66528029b7f50da6cb31cbdce8cadf828eb8e976a40f",
+        "count-58.json": "1281c3d75075fcdee29821da7a681b47cbe5bd3557c27b630ba227245d5a34af",
+        "count-59.json": "0a5f6ac4a7c333ea3fb6d3fd2d179428b2eb3001ea239d8927877fe1c0c98dc7",
+        "count-6.json": "6a8de31e64e8ed5ad045b0eb6764222fdeef7023642d0891f2977ff59838242e",
+        "count-60.json": "24e12518cdfd33fa4f2b82fdf62934ca43376507443f12f71fdeb7bf6b96969f",
+        "count-61.json": "ef3967c3010c22aeb68ea568a622fab33138edd7932eefaadeef4942640baedf",
+        "count-62.json": "cfff0eeb22c7062a584f43fb5e458bbbc5f5a10a884a5677cb826fe03e71555c",
+        "count-63.json": "aed3759d45a55ddd6e78851133dd31b4ab092dd64d779234e995a5b4611af870",
+        "count-64.json": "e4fbc259952a7a1240f8bd2d5b00ffb7f061b93a1dcfa586e27cd5cc914272dc",
+        "count-65.json": "216ddf456c236e3fb084b7212f995c71ccbe88182fd0899392d68afa427307b7",
+        "count-66.json": "8b59dd0ef729b376e495a560631e40c260045d10f145fce04a392e2c6bbe90c7",
+        "count-67.json": "6b188a59d782352070c4948dfb5aadda12581d4e6b82fc6bed4d8664114e2e6f",
+        "count-68.json": "5be8a2e73dd328744231b61112f097a7534a90a3bfdff78d8c64c01938f18add",
+        "count-69.json": "7276f7b8229c55bd83976e9b3c696ebbeab98eee5e1d5f1e522dfe9c8f372aea",
+        "count-7.json": "2a5100521d400fbd51b222af80b4732d7f9a2bb8a38b90ceb3dc75a5eca7482a",
+        "count-70.json": "5135fe95120c6c05f118e60fe3da293e2cd788d115e345aea2325a51013155f9",
+        "count-71.json": "8504a650acc2ef31af519090523c1c06869b0bc9faf80eb5ccc974fbfb4d46cc",
+        "count-72.json": "d4db28430364348888bc8ddd4d641ed887ca2a1a69fba2690411cc1f2f79bae5",
+        "count-73.json": "ae1454679b55b1ac0609555661903b50cbdb79f92acef4df7aace082942b5c63",
+        "count-74.json": "bde43541de8a4d9b36dc145f396086cffd6aad0326a24a4e5b4c4bb704b31841",
+        "count-75.json": "0ef76c49d2f53b2c698a153d67ea27e36ee53d53d610072f9174395ef89fe4ba",
+        "count-76.json": "001d3709db3caba00c3cd69178dfe9370f15ad9ead2ac15e2f9e159f2026c4e3",
+        "count-77.json": "f875e61fefa7733687a058ed7cd167020f68abd4b04a5c7317b588aa5232e718",
+        "count-78.json": "029ef6bb86be386ae9449fc9f4e9f5ba82a0ee9f6233cc975045f8120488cb6f",
+        "count-79.json": "d81f8567d4ff0efbc8ceec0df4ee7fa5607ae19d6faf9b13e232f25828876c49",
+        "count-8.json": "462e817b860aab2c1b60fcd994fbb67249c5f118c8630d33ca7d690a35339f3f",
+        "count-80.json": "4bfa773caf1998303b1586f58ba779cd6e6e174637988e24146f2d8b9e3780b7",
+        "count-81.json": "859f4606d21e2ced9cc9a2ddfe99f8cf6d01d4a04020eb7ba891adde820a4a0b",
+        "count-82.json": "780accea2d8398302d2c7ebcf8ff7aeb182a780313c6c88d326b10ec69b14974",
+        "count-83.json": "2afba964c6ff9c4cbeced083e171382afb58af68e1b454c88c9be4bc1142dc65",
+        "count-84.json": "bdec6424e4cfa0d341869becbd8320920cd23d0f880df342568e4f628b25b820",
+        "count-85.json": "dcf99928cb19e02cb819ac2ed5ec82ed66533bcd697cf975824b92e5001cc5e9",
+        "count-86.json": "08287702073630071ce6dc68fc4419f393491609ff2766ecf14c8c46177fb1e1",
+        "count-87.json": "c2a769b81a9f62f648da96633161fec7a5f42cd98f73ce874701b7a85f2fcb8d",
+        "count-88.json": "03e8b7195a135a3f88d945bcbe57f9d81bd0db91f024141f003affca6cc1e1a6",
+        "count-89.json": "f4b06be30c168f30f4f70506f43fa6a53252f18628ca0611d7b43ea33dd81f4c",
+        "count-9.json": "24e1242a06ac3f271b44e6ba978316bccc9165ec7eb4066064c2e1c4def88a49",
+        "count-90.json": "154ca2f1de86eaf8981ac4feada542559e6e970072c7996f4f91521667eedaf7",
+        "count-91.json": "f7eebc21b35e83a9ffb496f77377d4b4afd24ef8655af07f4446fc28e16f6c04",
+        "count-92.json": "b0728945bd8773676ec15be6a3eea7efdd1342807a7e430f472d1ae7b9c98428",
+        "count-93.json": "3d7b4e762a1c575e654f63ea054d147adbd794d4e3dc6efea96f3ac661a0a772",
+        "count-94.json": "4bf7cc8ab221aa5eabe41c3d3781b619c3a3a00e96de2012df3f66ec56a786c6",
+        "count-95.json": "d032059f0a600a57e54da3bdd64697953c5844446b3555e6fb1d579cafc51483",
+        "count-96.json": "0be05d73833f636fa93108f16d2da3949ca0968aa821e5fc1364e56494fe70f6",
+        "count-97.json": "932b9abee00bcae4f3b526afa8bd4f7ba6aaba844870ed73349ce717d07d357a",
+        "count-98.json": "40f6aa848327762fdeb0ae8c176428273a845fb719269bf1b4c61d78a72b4436",
+        "count-99.json": "5a9ee264d4bf71288e841f86a7340d8d851554c51b69b83d74235f5ef2fda122",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.count",
+            "message": "Manifest graph exceeds the unique-file budget",
+            "path": "/experiment/input_manifests/128"
+          }
+        ],
+        "input_sha256": "d8362b5a79c82a82485af40aeb38c58af4f8687585cd627e8d637da8f41afe7e",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 92562,
+        "manifest_count": 128,
+        "manifest_references": 129,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "single-file-bytes",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "bytes-0.json": "566aae11d12fb5468d27f7bf7f26b0854798f9ba6f5477d0b722fc0a8545a60c",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.bytes",
+            "message": "Manifest bytes exceed the per-file or total budget",
+            "path": "/experiment/input_manifests/0"
+          }
+        ],
+        "input_sha256": "67727285020f124c4628ff6c273def24715f36a933e5247d0961c127252cb638",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 0,
+        "manifest_count": 0,
+        "manifest_references": 1,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    },
+    {
+      "case_id": "aggregate-bytes",
+      "expected_valid": false,
+      "inputs": {
+        "artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+        "artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+        "artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "bytes-0.json": "a5fcb616b35d1c9165a8b037380e2abb458eb4741f640c7873fc02cba26b5c13",
+        "bytes-1.json": "7b0887bf521874b1a45d73847ded494ffd0a264d8d4aa9a2faca4e7837082933",
+        "bytes-2.json": "646a61a3b99c544eaf1fca905262f2c6970556421be817345b6fff9b940a29aa",
+        "bytes-3.json": "774c6a7c2d58fb31950355f97350316e2ba6b0b09419d15e35af2c7766ad4380",
+        "bytes-4.json": "f0f6b515772ea51c844b7b0012f9b3f0ae9cf38e968ea121256c62760a857f64",
+        "dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+        "experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217"
+      },
+      "legacy_codes": [],
+      "legacy_valid": true,
+      "profile_report": {
+        "claim_limit": "Local interchange integrity only; no authenticity, scientific validity or execution/data-use authority",
+        "closure_complete": false,
+        "closure_scope": "Declared standard manifest edges and their standard file references only",
+        "data_rights_verified": false,
+        "errors": [
+          {
+            "code": "closure.bytes",
+            "message": "Manifest bytes exceed the per-file or total budget",
+            "path": "/experiment/input_manifests/4"
+          }
+        ],
+        "input_sha256": "0ff785e79523bdd9195a92546d1a65fc6734e84d8990679dfa6eff1ce029cf33",
+        "limitations": [
+          "Manifest budgets do not bound total payload bytes, reference count or caller-object size; original payload hashing streams files.",
+          "Digest-only provenance, lineage, protocol and dependency claims without locators cannot be resolved, including in child experiments.",
+          "No filesystem atomicity guarantee; the explicit caller root must not be adversarially mutated during validation."
+        ],
+        "limits": {
+          "maximum_manifest_bytes": 2000000,
+          "maximum_manifest_depth": 16,
+          "maximum_total_manifest_bytes": 8000000,
+          "maximum_unique_manifests": 128
+        },
+        "manifest_bytes": 6802576,
+        "manifest_count": 4,
+        "manifest_references": 5,
+        "physical_validation": false,
+        "profile": "fnd01-manifest-closure/0.2.0",
+        "source_binding": {
+          "baseline_binding_sha256": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+          "files": {
+            "__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+            "cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+            "schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+            "schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+            "schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+            "schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+            "schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+            "schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+            "schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+            "schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+            "validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+          },
+          "implementation_sha256": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+          "protocol_sha256": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+          "wire_version": "0.1.0"
+        },
+        "valid": false
+      }
+    }
+  ],
+  "classification": "Exposed, authored T2 diagnostic convenience probes; not independent human review or a holdout sample",
+  "network_and_dns_denied": true,
+  "new_empirical_observations": 0,
+  "new_independent_confirmatory_units": 0,
+  "original_corpus_replay": {
+    "all_match": true,
+    "case_count": 41,
+    "cases": [
+      {
+        "case_id": "V01",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V02",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V03",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V04",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V05",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V06",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V07",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V08",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V09",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V10",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "V11",
+        "modes": {
+          "combined": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "S01",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S02",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S03",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S04",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S05",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S06",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.type"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.type"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "S07",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.enum"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.enum"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "M01",
+        "modes": {
+          "combined": {
+            "codes": [
+              "unit.ambiguous"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M02",
+        "modes": {
+          "combined": {
+            "codes": [
+              "time.utc"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M03",
+        "modes": {
+          "combined": {
+            "codes": [
+              "payload.digest"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M04",
+        "modes": {
+          "combined": {
+            "codes": [
+              "path.unauthorized"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M05",
+        "modes": {
+          "combined": {
+            "codes": [
+              "path.unauthorized"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M06",
+        "modes": {
+          "combined": {
+            "codes": [
+              "path.unauthorized"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M07",
+        "modes": {
+          "combined": {
+            "codes": [
+              "split.overlap"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M08",
+        "modes": {
+          "combined": {
+            "codes": [
+              "split.count"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M09",
+        "modes": {
+          "combined": {
+            "codes": [
+              "metric.undefined"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M10",
+        "modes": {
+          "combined": {
+            "codes": [
+              "version.mutable"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M11",
+        "modes": {
+          "combined": {
+            "codes": [
+              "arm.duplicate"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M12",
+        "modes": {
+          "combined": {
+            "codes": [
+              "result.count"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M13",
+        "modes": {
+          "combined": {
+            "codes": [
+              "result.count"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M14",
+        "modes": {
+          "combined": {
+            "codes": [
+              "result.count"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M15",
+        "modes": {
+          "combined": {
+            "codes": [
+              "time.deadline"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M16",
+        "modes": {
+          "combined": {
+            "codes": [
+              "identity.decision"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M17",
+        "modes": {
+          "combined": {
+            "codes": [
+              "budget.exceeded"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M18",
+        "modes": {
+          "combined": {
+            "codes": [
+              "trace.sequence"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M19",
+        "modes": {
+          "combined": {
+            "codes": [
+              "trace.incomplete",
+              "trace.stage_order"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M20",
+        "modes": {
+          "combined": {
+            "codes": [
+              "metric.undefined"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M21",
+        "modes": {
+          "combined": {
+            "codes": [
+              "path.unauthorized"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      },
+      {
+        "case_id": "M22",
+        "modes": {
+          "combined": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [
+              "schema.required"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          }
+        }
+      },
+      {
+        "case_id": "M23",
+        "modes": {
+          "combined": {
+            "codes": [
+              "metric.unit"
+            ],
+            "matches_retained": true,
+            "rejected": true
+          },
+          "structure_only": {
+            "codes": [],
+            "matches_retained": true,
+            "rejected": false
+          }
+        }
+      }
+    ],
+    "claim_limit": "Exact exposed-corpus rejection/code replay; no new holdout or original report rewrite",
+    "retained_report_sha256": "c236b74c4b5d9328bf49fc617e46406de1eec6cfd28054e21c8699356820cfc1",
+    "source_freeze": {
+      "commit": "2141c2f71f74566f93b913213c56b186e2415b64",
+      "files": {
+        "experiments/README.md": "feed70fd67581f1735623edcf470ce2c8fe6e0fa58232cfa96162239dea2f654",
+        "experiments/cases.json": "738c5bd37bfbd8297fb0039196d316b4448a65f07c79d72bad637dee47faf52a",
+        "experiments/fixtures/artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+        "experiments/fixtures/dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+        "experiments/fixtures/decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+        "experiments/fixtures/decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+        "experiments/fixtures/experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+        "experiments/fixtures/fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+        "experiments/fixtures/fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+        "experiments/fixtures/result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+        "experiments/fixtures/toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+        "experiments/fixtures/trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+        "experiments/protocol.json": "604e158a1048cd3f0368130866614c7ad117580db614f86e2d6d9335997328b1",
+        "experiments/run_conformance.py": "d6286fd032cd27dfe6e8928192bed8394f274a10b49f5fd62922d1342cd8d9d0"
+      },
+      "frozen_at": "2026-10-28T22:09:06.998701Z"
+    }
+  },
+  "profile": "fnd01-manifest-closure/0.2.0",
+  "source_freeze": {
+    "files": {
+      "baseline-binding.json": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+      "cases.json": "33520c3b6ff5100dc7d6af7dd8f8bd11aba53133608ee36753d2e2e503dffc09",
+      "closure.py": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+      "fixtures.py": "3a881e298f1c182e6406e16860c6c05ccb967e0204cd7d8ebfec82e234ab0629",
+      "protocol.json": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+      "study.py": "85514fed6f6799ef15a3d9302cfed07bf45665f2fd328a433a8f58061e09ede5",
+      "tests/test_closure.py": "d84e6310265998a27a6c0c66390de151b2b5db13a3b8c7635bfba286c071537c"
+    },
+    "frozen_at": "2026-11-16T20:24:11.148727Z",
+    "owner_inputs": {
+      "experiments/freeze.json": "7c5d80f43ecfdcff01a6ef5258f0ddbce26fa01ef9c818d60d763e6b01ada699",
+      "fixtures/valid/artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+      "fixtures/valid/artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+      "fixtures/valid/artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+      "fixtures/valid/dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+      "fixtures/valid/decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+      "fixtures/valid/decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+      "fixtures/valid/expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+      "fixtures/valid/experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+      "fixtures/valid/fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+      "fixtures/valid/fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+      "fixtures/valid/result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+      "fixtures/valid/toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+      "fixtures/valid/trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+      "reports/conformance.json": "c236b74c4b5d9328bf49fc617e46406de1eec6cfd28054e21c8699356820cfc1"
+    },
+    "profile": "fnd01-manifest-closure/0.2.0",
+    "registration": "Local source-hash seal after exposed implementation tests and peer source review, before first diagnostic capture; not a committed preregistration or held-out study"
+  }
+}
