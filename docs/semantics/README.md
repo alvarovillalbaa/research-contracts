@@ -1,6 +1,6 @@
 # Interchange invariants, v0.1.0
 
-Last updated: 2026-10-28
+Last updated: 2026-11-16
 
 `validate` first checks the Draft 2020-12 schema and supported version, then
 semantic rules, then (if a root was supplied) file integrity. Semantics run only
@@ -9,6 +9,12 @@ locators and SHA-256 over raw bytes; it is not structural validation.
 `validate_bundle` checks supplied records and their relationships. Omitted
 records cannot be cross-checked; a metadata-only pass is not a complete
 reproducibility or execution authorization claim.
+
+These are the retained 0.1.0 API semantics. The opt-in
+[manifest closure profile](../../successors/manifest-closure-v0.2.0/README.md)
+requires strict linked JSON and transitive standard-reference checks. Its
+scope and manifest resource limits are explicit; it does not change this API
+or resolve digest-only claims without locators.
 
 | Requirement | Invariant | Representative code |
 |---|---|---|

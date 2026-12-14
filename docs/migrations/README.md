@@ -1,11 +1,15 @@
 # Semantic version and migration policy
 
-Last updated: 2026-10-28
+Last updated: 2026-11-16
 
 The shipped contracts support only `0.1.0`. Preserve those schema bytes. Changes
 to required fields, evidence meaning, denominators, units or reference semantics
 require a new version even if every JSON type remains unchanged. Documentation
 clarifications that preserve accepted records and meaning can remain compatible.
+
+The [manifest closure profile 0.2.0](manifest-closure-0.2.0.md) is an explicit
+stronger acceptance boundary over unchanged 0.1.0 wire records. It is isolated
+from the package API and the illustrative W-to-kW wire migration below.
 
 The [old fixture](../../fixtures/migrations/power-W.json) is a valid v0.1.0
 artifact. The [new fixture](../../fixtures/migrations/power-kW.json) illustrates a
