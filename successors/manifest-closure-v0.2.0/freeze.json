@@ -1,0 +1,31 @@
+{
+  "files": {
+    "baseline-binding.json": "4406c4b4686481b3192602966e487e0edb6f8fbc971d5ae7765c2f070362eabf",
+    "cases.json": "33520c3b6ff5100dc7d6af7dd8f8bd11aba53133608ee36753d2e2e503dffc09",
+    "closure.py": "9a9b9ec22feb792624460fe9351aef3d21c84e0ce61013926dae6906e5e7a0a0",
+    "fixtures.py": "3a881e298f1c182e6406e16860c6c05ccb967e0204cd7d8ebfec82e234ab0629",
+    "protocol.json": "03ff320c74fc81ecaf714fa9d60c34059ac80c80420df71d4ab07e2e95b450cd",
+    "study.py": "85514fed6f6799ef15a3d9302cfed07bf45665f2fd328a433a8f58061e09ede5",
+    "tests/test_closure.py": "d84e6310265998a27a6c0c66390de151b2b5db13a3b8c7635bfba286c071537c"
+  },
+  "frozen_at": "2026-11-16T20:24:11.148727Z",
+  "owner_inputs": {
+    "experiments/freeze.json": "7c5d80f43ecfdcff01a6ef5258f0ddbce26fa01ef9c818d60d763e6b01ada699",
+    "fixtures/valid/artifact-measured.json": "90a89c9be87cc5f409d873460d10a87327baecc2b48cc48da3c5db916ffca8e9",
+    "fixtures/valid/artifact-simulated.json": "1576a71731308373272f6573d5003fcee5d58be89963b0fae8c094815aed8f54",
+    "fixtures/valid/artifact.json": "d00567589fae79648fa4ff982811f2fc863931aa6da38b1ef9fe12582358874a",
+    "fixtures/valid/dataset.json": "d69f96912fe456ab06b52883701ccdff8d0cffbe01ef1bffbf61eddb77d0d0ba",
+    "fixtures/valid/decision-request.json": "e6956f6062210aa9e72d6e4258aa1e033e8a190f7014f4b253d7fb8abdf6bd3c",
+    "fixtures/valid/decision-response.json": "c37281df0d8b0eed087ff3c9c3df92cf36de126b7271885136dd528132da052d",
+    "fixtures/valid/expected-invalid.json": "ef50463968383a7b651d96708518461d20ffaaf2e448452b2c565aed57f5bf85",
+    "fixtures/valid/experiment.json": "4f8da5cb6bba8d8323ffec2fefabb966700775f69b7a623cea5f70a8cc7fe3d5",
+    "fixtures/valid/fixture-environment.txt": "322e4136d6ec43ce87ab51a5e5c69afa648f94ca02b9dd815fa71079df14a0d8",
+    "fixtures/valid/fixture-protocol.txt": "9635f66a87a6d93567272b41804ed682adf8a210731c9692537605a41a6309de",
+    "fixtures/valid/result.json": "049dab7ec50352143143f1792bf713bb4a19eeed601095eb0090a979f7f192fe",
+    "fixtures/valid/toy.csv": "95258fd93383a7e57c28d3cd68663edbd0b325f6c11c8ce85c4d361cdac8de01",
+    "fixtures/valid/trace-event.json": "793387fc37a50515205325e91ed1d0d7c692037f0b73a4ceb938bcfd66864217",
+    "reports/conformance.json": "c236b74c4b5d9328bf49fc617e46406de1eec6cfd28054e21c8699356820cfc1"
+  },
+  "profile": "fnd01-manifest-closure/0.2.0",
+  "registration": "Local source-hash seal after exposed implementation tests and peer source review, before first diagnostic capture; not a committed preregistration or held-out study"
+}

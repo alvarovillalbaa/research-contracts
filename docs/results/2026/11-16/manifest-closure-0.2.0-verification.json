@@ -1,0 +1,79 @@
+{
+  "classification": "Retrospective exposed authored T2 diagnostics, not independent human/empirical validation",
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src EXISTING_PYTHON -m unittest discover -s tests -p 'test_*.py' -q",
+      "result": "PASS",
+      "tests": 12
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:successors/manifest-closure-v0.2.0 EXISTING_PYTHON -m unittest discover -s successors/manifest-closure-v0.2.0/tests -q",
+      "result": "PASS",
+      "tests": 13
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:successors/manifest-closure-v0.2.0 EXISTING_PYTHON successors/manifest-closure-v0.2.0/study.py --out successors/manifest-closure-v0.2.0/results/conformance.json",
+      "diagnostics": 18,
+      "original_corpus_replay": 41,
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check; added files checked individually with git diff --no-index --check",
+      "result": "PASS"
+    }
+  ],
+  "limits": [
+    "Declared standard manifest/file references only; digest-only lineage/provenance/protocol/dependency claims without locators remain unresolved.",
+    "Manifest budgets do not cap total payload bytes, reference fanout, caller-object size or runtime; original hashing streams payloads and may reread manifests.",
+    "No atomic filesystem snapshot; caller root must not be adversarially mutated during validation.",
+    "No authenticity, rights grant, scientific reproducibility, physics validation or execution authority.",
+    "New empirical observations and independent confirmatory units are both zero."
+  ],
+  "owner": "research-contracts / FND-01",
+  "pre_freeze_test_failure": {
+    "result": "A development exponent-overflow assertion initially failed because its string replacement did not insert the intended field; fixed the authored test before source freeze. Correct1e999input is rejected with number.nonfinite, not a retained acceptance gap."
+  },
+  "profile": "fnd01-manifest-closure/0.2.0",
+  "publication": {
+    "branches": false,
+    "commits": false,
+    "remote_publication": false
+  },
+  "recorded_at": "2026-11-16T20:25:34.032858Z",
+  "result": {
+    "all_expected": true,
+    "bytes": 117992,
+    "caller_root_writes": false,
+    "denied_cases": 16,
+    "expected_cases": 18,
+    "network_and_dns_denied": true,
+    "original41_rejection_and_code_replay_exact": true,
+    "path": "successors/manifest-closure-v0.2.0/results/conformance.json",
+    "sha256": "75cb9b36b68bfbbfd9165538770d22815c597aa1d50c70405c947f9ce908a010",
+    "valid_cases": 2
+  },
+  "review": {
+    "result": "No blocking defect; manifest budget and digest-only/file-system proof limits explicitly retained",
+    "reviewer": "Root coordination agent, same agent team; not independent human review"
+  },
+  "runtime": {
+    "dependencies": {
+      "jsonschema": "4.24.0",
+      "referencing": "0.30.2"
+    },
+    "dependency_installs": false,
+    "environment_mutation": false,
+    "python": "3.12.14"
+  },
+  "scope": "Opt-in strict JSON and bounded declared-manifest closure; immutable0.1wire/API retained; no consumer fanout",
+  "source": {
+    "baseline_revision": "0060f9af3a4158136b546f2b8ca195c49182d498",
+    "bound_owner_inputs": 15,
+    "frozen_successor_files": 7,
+    "original_experiment_frozen_paths": 14,
+    "original_freeze_exact": true,
+    "original_implementation_schema_tests_fixtures_experiments_reports_examples_unchanged": true,
+    "original_report_sha256": "c236b74c4b5d9328bf49fc617e46406de1eec6cfd28054e21c8699356820cfc1",
+    "successor_freeze_sha256": "8176382ba06a8b1a4374fb82e7ade27251235c98a3044f87948500f84ecbf03a"
+  }
+}

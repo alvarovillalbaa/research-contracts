@@ -1,0 +1,23 @@
+{
+  "classification": "Exposed, authored T2 diagnostic convenience probes; not independent human review or a holdout sample",
+  "cases": [
+    {"id": "simple", "expected_valid": true},
+    {"id": "diamond", "expected_valid": true},
+    {"id": "duplicate-identity", "expected_code": "closure.json"},
+    {"id": "duplicate-unit", "expected_code": "closure.json"},
+    {"id": "transitive-payload-drift", "expected_code": "payload.digest"},
+    {"id": "untyped", "expected_code": "closure.kind"},
+    {"id": "unsupported-version", "expected_code": "schema.const"},
+    {"id": "nonfinite-constant", "expected_code": "closure.json"},
+    {"id": "exponent-overflow", "expected_code": "number.nonfinite"},
+    {"id": "digest-drift", "expected_code": "closure.digest"},
+    {"id": "missing-file", "expected_code": "closure.path"},
+    {"id": "symlink-escape", "expected_code": "closure.path"},
+    {"id": "traversal", "expected_code": "closure.path"},
+    {"id": "cycle", "expected_code": "closure.cycle"},
+    {"id": "depth", "expected_code": "closure.depth"},
+    {"id": "count", "expected_code": "closure.count"},
+    {"id": "single-file-bytes", "expected_code": "closure.bytes"},
+    {"id": "aggregate-bytes", "expected_code": "closure.bytes"}
+  ]
+}
