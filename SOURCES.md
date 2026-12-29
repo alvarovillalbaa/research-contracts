@@ -26,3 +26,7 @@ of the execution plan's recommended EN-03 energy slice. No energy controller,
 provider runtime, cloud service, physical test, dataset purchase, or other
 portfolio spec was implemented. The examples implement only public-contract
 consumption in two different domains.
+
+## Publication evidence
+
+The [14 December comparison](docs/results/2026/12-14/publication.json) records the base revision, review scope and omissions. It establishes how the published source was selected. Scientific validation and historical replay require separate evidence.

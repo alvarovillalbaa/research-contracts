@@ -65,7 +65,7 @@ Start with the [two consumer demonstrations](examples/README.md),
 [migration policy](docs/migrations/README.md), [frozen conformance protocol](experiments/protocol.json)
 and [method report](reports/method-report.md). Source specification snapshots
 are in [docs/specs](docs/specs/FND-01-research-contracts.md); their proposed status
-describes the original ZIP, not this implementation. [Provenance](docs/sources/README.md)
+describes the original ZIP, not this implementation. [Provenance](SOURCES.md)
 records their exact source and the execution boundary.
 
 Verification:
@@ -89,3 +89,5 @@ implements only FND-01; the other portfolio studies are separate work.
 
 No redistribution license has been assigned to this initial personal release.
 Do not infer an open-source license from the presence of schemas or examples.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
